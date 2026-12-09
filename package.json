@@ -1,6 +1,6 @@
 {
   "name": "gladys-anylist",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "AnyList shopping lists for Gladys Assistant: view, add and check off items.",
   "type": "module",
