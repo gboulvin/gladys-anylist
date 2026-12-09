@@ -2,11 +2,11 @@
 
 AnyList shopping lists: view, add and check off items
 
-_Intégration AnyList pour Gladys Assistant._
+_Listes de courses AnyList pour Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-anylist/issues).
+Cloud integration (internet access required) using the unofficial API of the AnyList web app, like the Home Assistant integration [ha-anylist](https://github.com/moryoav/ha-anylist). Each shopping list is a device; scene triggers, scene actions and a dashboard widget are included.
 
 ## Install
 

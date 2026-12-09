@@ -4,78 +4,86 @@
   "name": "AnyList",
   "description": {
     "en": "AnyList shopping lists: view, add and check off items",
-    "fr": "Intégration AnyList pour Gladys Assistant.",
-    "de": "AnyList-Integration für Gladys Assistant.",
-    "es": "Integración de AnyList para Gladys Assistant."
+    "fr": "Listes de courses AnyList : consulter, ajouter et cocher des articles",
+    "de": "AnyList-Einkaufslisten: Artikel anzeigen, hinzufügen und abhaken",
+    "es": "Listas de la compra de AnyList: ver, añadir y marcar artículos"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-anylist:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-anylist/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Your AnyList account",
+        "fr": "Votre compte AnyList",
+        "de": "Dein AnyList-Konto",
+        "es": "Tu cuenta de AnyList"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the email and password of your AnyList account. Each shopping list becomes a device.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte AnyList. Chaque liste de courses devient un appareil.",
+        "de": "Melde dich mit E-Mail und Passwort deines AnyList-Kontos an. Jede Einkaufsliste wird ein Gerät.",
+        "es": "Inicia sesión con el correo y la contraseña de tu cuenta de AnyList. Cada lista de la compra se convierte en un dispositivo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.anylist.com",
+          "label": {
+            "en": "AnyList website",
+            "fr": "Site AnyList",
+            "de": "AnyList-Website",
+            "es": "Sitio de AnyList"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "du@beispiel.de",
+        "es": "tu@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the lists are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des listes, en secondes (une minute minimum).",
+        "de": "Wie oft die Listen gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se leen las listas, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +93,480 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "item_added",
+      "label": {
+        "en": "Item added",
+        "fr": "Article ajouté",
+        "de": "Artikel hinzugefügt",
+        "es": "Artículo añadido"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An item was added to a shopping list (from AnyList, not from a Gladys scene).",
+        "fr": "Un article a été ajouté à une liste de courses (depuis AnyList, pas depuis une scène Gladys).",
+        "de": "Ein Artikel wurde einer Einkaufsliste hinzugefügt (über AnyList, nicht über eine Gladys-Szene).",
+        "es": "Se añadió un artículo a una lista de la compra (desde AnyList, no desde una escena de Gladys)."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "list",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Shopping list",
+            "fr": "Liste de courses",
+            "de": "Einkaufsliste",
+            "es": "Lista de la compra"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "list_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "List name",
+            "fr": "Nom de la liste",
+            "de": "Listenname",
+            "es": "Nombre de la lista"
+          }
+        },
+        {
+          "key": "item",
+          "type": "string",
+          "label": {
+            "en": "Item",
+            "fr": "Article",
+            "de": "Artikel",
+            "es": "Artículo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "item_checked",
+      "label": {
+        "en": "Item checked off",
+        "fr": "Article coché",
+        "de": "Artikel abgehakt",
+        "es": "Artículo marcado"
+      },
+      "description": {
+        "en": "An item of a shopping list was checked off (from AnyList, not from a Gladys scene).",
+        "fr": "Un article d'une liste de courses a été coché (depuis AnyList, pas depuis une scène Gladys).",
+        "de": "Ein Artikel einer Einkaufsliste wurde abgehakt (über AnyList, nicht über eine Gladys-Szene).",
+        "es": "Se marcó un artículo de una lista de la compra (desde AnyList, no desde una escena de Gladys)."
+      },
+      "fields": [
+        {
+          "key": "list",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Shopping list",
+            "fr": "Liste de courses",
+            "de": "Einkaufsliste",
+            "es": "Lista de la compra"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "list_name",
+          "type": "string",
+          "label": {
+            "en": "List name",
+            "fr": "Nom de la liste",
+            "de": "Listenname",
+            "es": "Nombre de la lista"
+          }
+        },
+        {
+          "key": "item",
+          "type": "string",
+          "label": {
+            "en": "Item",
+            "fr": "Article",
+            "de": "Artikel",
+            "es": "Artículo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "add_item",
+      "label": {
+        "en": "Add an item",
+        "fr": "Ajouter un article",
+        "de": "Artikel hinzufügen",
+        "es": "Añadir un artículo"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Add an item to a shopping list (an item already to buy is not duplicated).",
+        "fr": "Ajoute un article à une liste de courses (sans doublon s'il est déjà à acheter).",
+        "de": "Fügt einer Einkaufsliste einen Artikel hinzu (ohne Duplikat, wenn er schon offen ist).",
+        "es": "Añade un artículo a una lista de la compra (sin duplicar si ya está pendiente)."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "list",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Shopping list",
+            "fr": "Liste de courses",
+            "de": "Einkaufsliste",
+            "es": "Lista de la compra"
+          },
+          "required": true
+        },
+        {
+          "key": "item",
+          "type": "string",
+          "label": {
+            "en": "Item",
+            "fr": "Article",
+            "de": "Artikel",
+            "es": "Artículo"
+          },
+          "placeholder": {
+            "en": "e.g. Milk",
+            "fr": "ex. Lait",
+            "de": "z. B. Milch",
+            "es": "p. ej. Leche"
+          },
+          "required": true
+        },
+        {
+          "key": "details",
+          "type": "string",
+          "label": {
+            "en": "Details",
+            "fr": "Détails",
+            "de": "Details",
+            "es": "Detalles"
+          },
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "added",
+          "type": "boolean",
+          "label": {
+            "en": "Item added",
+            "fr": "Article ajouté",
+            "de": "Artikel hinzugefügt",
+            "es": "Artículo añadido"
+          }
+        },
+        {
+          "key": "to_buy",
+          "type": "number",
+          "label": {
+            "en": "Items left to buy",
+            "fr": "Articles restant à acheter",
+            "de": "Noch zu kaufende Artikel",
+            "es": "Artículos por comprar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "check_item",
+      "label": {
+        "en": "Check off an item",
+        "fr": "Cocher un article",
+        "de": "Artikel abhaken",
+        "es": "Marcar un artículo"
+      },
+      "description": {
+        "en": "Check off an item of a shopping list, found by its name.",
+        "fr": "Coche un article d'une liste de courses, retrouvé par son nom.",
+        "de": "Hakt einen Artikel einer Einkaufsliste ab, gefunden über seinen Namen.",
+        "es": "Marca un artículo de una lista de la compra, buscado por su nombre."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "list",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Shopping list",
+            "fr": "Liste de courses",
+            "de": "Einkaufsliste",
+            "es": "Lista de la compra"
+          },
+          "required": true
+        },
+        {
+          "key": "item",
+          "type": "string",
+          "label": {
+            "en": "Item",
+            "fr": "Article",
+            "de": "Artikel",
+            "es": "Artículo"
+          },
+          "placeholder": {
+            "en": "e.g. Milk",
+            "fr": "ex. Lait",
+            "de": "z. B. Milch",
+            "es": "p. ej. Leche"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Item found",
+            "fr": "Article trouvé",
+            "de": "Artikel gefunden",
+            "es": "Artículo encontrado"
+          }
+        },
+        {
+          "key": "to_buy",
+          "type": "number",
+          "label": {
+            "en": "Items left to buy",
+            "fr": "Articles restant à acheter",
+            "de": "Noch zu kaufende Artikel",
+            "es": "Artículos por comprar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "uncheck_item",
+      "label": {
+        "en": "Uncheck an item",
+        "fr": "Décocher un article",
+        "de": "Artikel wieder öffnen",
+        "es": "Desmarcar un artículo"
+      },
+      "description": {
+        "en": "Put a checked item back on the list to buy.",
+        "fr": "Remet un article coché dans la liste à acheter.",
+        "de": "Setzt einen abgehakten Artikel zurück auf die Einkaufsliste.",
+        "es": "Devuelve un artículo marcado a la lista por comprar."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "list",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Shopping list",
+            "fr": "Liste de courses",
+            "de": "Einkaufsliste",
+            "es": "Lista de la compra"
+          },
+          "required": true
+        },
+        {
+          "key": "item",
+          "type": "string",
+          "label": {
+            "en": "Item",
+            "fr": "Article",
+            "de": "Artikel",
+            "es": "Artículo"
+          },
+          "placeholder": {
+            "en": "e.g. Milk",
+            "fr": "ex. Lait",
+            "de": "z. B. Milch",
+            "es": "p. ej. Leche"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Item found",
+            "fr": "Article trouvé",
+            "de": "Artikel gefunden",
+            "es": "Artículo encontrado"
+          }
+        },
+        {
+          "key": "to_buy",
+          "type": "number",
+          "label": {
+            "en": "Items left to buy",
+            "fr": "Articles restant à acheter",
+            "de": "Noch zu kaufende Artikel",
+            "es": "Artículos por comprar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "remove_item",
+      "label": {
+        "en": "Remove an item",
+        "fr": "Supprimer un article",
+        "de": "Artikel entfernen",
+        "es": "Eliminar un artículo"
+      },
+      "description": {
+        "en": "Delete an item from a shopping list.",
+        "fr": "Supprime un article d'une liste de courses.",
+        "de": "Löscht einen Artikel aus einer Einkaufsliste.",
+        "es": "Elimina un artículo de una lista de la compra."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "list",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Shopping list",
+            "fr": "Liste de courses",
+            "de": "Einkaufsliste",
+            "es": "Lista de la compra"
+          },
+          "required": true
+        },
+        {
+          "key": "item",
+          "type": "string",
+          "label": {
+            "en": "Item",
+            "fr": "Article",
+            "de": "Artikel",
+            "es": "Artículo"
+          },
+          "placeholder": {
+            "en": "e.g. Milk",
+            "fr": "ex. Lait",
+            "de": "z. B. Milch",
+            "es": "p. ej. Leche"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Item found",
+            "fr": "Article trouvé",
+            "de": "Artikel gefunden",
+            "es": "Artículo encontrado"
+          }
+        },
+        {
+          "key": "to_buy",
+          "type": "number",
+          "label": {
+            "en": "Items left to buy",
+            "fr": "Articles restant à acheter",
+            "de": "Noch zu kaufende Artikel",
+            "es": "Artículos por comprar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "uncheck_all",
+      "label": {
+        "en": "Uncheck all items",
+        "fr": "Tout décocher",
+        "de": "Alle Artikel abwählen",
+        "es": "Desmarcar todos los artículos"
+      },
+      "description": {
+        "en": "Uncheck every item of a shopping list.",
+        "fr": "Décoche tous les articles d'une liste de courses.",
+        "de": "Wählt alle Artikel einer Einkaufsliste ab.",
+        "es": "Desmarca todos los artículos de una lista de la compra."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "list",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Shopping list",
+            "fr": "Liste de courses",
+            "de": "Einkaufsliste",
+            "es": "Lista de la compra"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "to_buy",
+          "type": "number",
+          "label": {
+            "en": "Items left to buy",
+            "fr": "Articles restant à acheter",
+            "de": "Noch zu kaufende Artikel",
+            "es": "Artículos por comprar"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "shopping_list",
+      "label": {
+        "en": "Shopping list",
+        "fr": "Liste de courses",
+        "de": "Einkaufsliste",
+        "es": "Lista de la compra"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Items left to buy on a list, with refresh and uncheck-all shortcuts.",
+        "fr": "Articles restant à acheter d'une liste, avec raccourcis actualiser et tout décocher.",
+        "de": "Noch zu kaufende Artikel einer Liste, mit Aktualisieren und Alle abwählen.",
+        "es": "Artículos por comprar de una lista, con atajos para actualizar y desmarcar todo."
+      },
+      "icon": "shopping-cart",
+      "action_timeout_seconds": 15,
+      "settings": [
+        {
+          "key": "list",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Shopping list",
+            "fr": "Liste de courses",
+            "de": "Einkaufsliste",
+            "es": "Lista de la compra"
+          },
+          "required": true
+        }
+      ]
     }
   ]
 }
