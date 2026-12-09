@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the AnyList integration, created from the Gladys JavaScript template.
+- Each AnyList shopping list is a device with an "Items to buy" counter, read at the user's refresh interval.
+- Scene triggers "Item added" and "Item checked off", fired when a change made in AnyList is read.
+- Scene actions to add, check off, uncheck and remove an item, and to uncheck a whole list.
+- "Shopping list" dashboard widget with the live counter, the items to buy and refresh / uncheck-all buttons.
+- "Test the connection" button in the configuration, and `fr`, `de`, `es` texts everywhere.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1): no upgrade needed.
+
+### Removed
+
+- The demonstration devices, weather provider, scene trigger, action and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-anylist/commits/main
