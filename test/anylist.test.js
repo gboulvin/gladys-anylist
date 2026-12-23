@@ -66,3 +66,16 @@ test('writes post a multipart operation to the shopping-lists endpoint', async (
   assert.ok(posted.every(([, blob]) => blob.size > 0));
   assert.ok(boolField(1, true).length > 0);
 });
+
+test('every AnyList request carries a deadline', async (t) => {
+  const signals = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    signals.push(options.signal);
+    if (String(url).endsWith('auth/token')) return json({ access_token: 'a', refresh_token: 'r' });
+    return new Response(userData);
+  });
+  const client = new AnyListClient({ email: 'me@example.com', password: 'pw', dataDir: null });
+  await client.getLists();
+  assert.equal(signals.length, 2);
+  for (const signal of signals) assert.ok(signal instanceof AbortSignal);
+});
