@@ -18,6 +18,9 @@ import { boolField, decodeMessage, messageField, stringField } from './protobuf.
 const BASE_URL = 'https://www.anylist.com';
 const API_VERSION = '3';
 const CREDENTIALS_FILE = 'anylist-credentials.json';
+// `fetch` alone waits up to 5 minutes for a silent server: every request gives
+// up after this deadline instead.
+export const REQUEST_TIMEOUT_MS = 15_000;
 
 const text = (buffer) => buffer.toString('utf8');
 
@@ -165,6 +168,7 @@ export class AnyListClient {
       headers: { 'X-AnyLeaf-API-Version': API_VERSION },
       body: form,
       redirect: 'manual',
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       throw new AnyListError(
@@ -211,6 +215,7 @@ export class AnyListClient {
         },
         body: form,
         redirect: 'manual',
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
       if (response.status === 401 && attempt === 0) {
         await this.refresh();
